@@ -39,7 +39,7 @@ public static class RollaballSetup
         CreateRestartButton();
         SaveScene();
 
-        Debug.Log("[Roll-a-Ball] Full setup complete: enemy fixed and moved to (0, 0, 6), " +
+        Debug.Log("[Roll-a-Ball] Full setup complete: enemy fixed and moved to (0, 0, 5), " +
                   "geometry parented under Ground, NavMesh baked, Enemy tag added, dynamic boxes created, " +
                   "build scene list and windowed player settings configured.");
     }
@@ -62,6 +62,26 @@ public static class RollaballSetup
         CreateRestartButton();
         SaveScene();
         Debug.Log("[Roll-a-Ball] Restart button created and wired.");
+    }
+
+    [MenuItem("Tools/Roll-a-Ball/Move Enemy Spawn", priority = 30)]
+    public static void MoveEnemySpawnMenu()
+    {
+        if (!EnsureSceneOpen())
+            return;
+
+        GameObject enemy = GameObject.Find("Enemy");
+        if (enemy == null)
+        {
+            Debug.LogError("[Roll-a-Ball] Could not find the Enemy GameObject.");
+            return;
+        }
+
+        Undo.RecordObject(enemy.transform, "Move enemy spawn");
+        enemy.transform.position = new Vector3(0f, 0f, 5f);
+        EditorUtility.SetDirty(enemy);
+        SaveScene();
+        Debug.Log("[Roll-a-Ball] Enemy spawn moved to (0, 0, 5).");
     }
 
     static bool EnsureSceneOpen()
@@ -180,7 +200,7 @@ public static class RollaballSetup
 
         // Spawn the enemy a little away from the player instead of on top of it.
         Undo.RecordObject(enemy.transform, "Move enemy spawn");
-        enemy.transform.position = new Vector3(0f, 0f, 6f);
+        enemy.transform.position = new Vector3(0f, 0f, 5f);
 
         // Make sure the body keeps its tutorial shape and stays on the ground.
         Undo.RecordObject(enemyBody.transform, "Reset enemy body transform");

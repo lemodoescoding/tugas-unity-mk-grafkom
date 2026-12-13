@@ -23,6 +23,13 @@ public class PlayerController : MonoBehaviour
  // How quickly the player reaches the target speed. Higher = snappier response.
  public float acceleration = 60f;
 
+ // How high the ball jumps, in meters.
+ public float jumpHeight = 1.5f;
+
+ // Set by the Jump input, consumed in FixedUpdate.
+ private bool jumpRequested;
+ private bool isGrounded;
+
  // UI text component to display count of "PickUp" objects collected.
  public TextMeshProUGUI countText;
 
@@ -71,9 +78,43 @@ public class PlayerController : MonoBehaviour
         movementY = movementVector.y; 
     }
 
+ // Called when the Jump input is detected.
+ void OnJump(InputValue jumpValue)
+    {
+ // Only queue a jump when the button is pressed, not when released.
+ if (jumpValue.isPressed)
+        {
+            jumpRequested = true;
+        }
+    }
+
  // FixedUpdate is called once per fixed frame-rate frame.
  void FixedUpdate() 
     {
+ // Grounded if there is ground just below the ball.
+ // Radius 0.45 is smaller than the 0.5 collider; triggers (pickups) are ignored.
+        isGrounded = Physics.SphereCast(
+            transform.position,
+            0.45f,
+            Vector3.down,
+            out _,
+            0.15f,
+            ~0,
+            QueryTriggerInteraction.Ignore);
+
+ // Consume the jump request every physics step.
+ if (jumpRequested)
+        {
+            jumpRequested = false;
+
+ if (isGrounded)
+            {
+                Vector3 velocity = rb.linearVelocity;
+                velocity.y = Mathf.Sqrt(jumpHeight * -2f * Physics.gravity.y);
+                rb.linearVelocity = velocity;
+            }
+        }
+
  // Target velocity for this physics step.
         Vector3 targetVelocity = new Vector3(movementX, 0.0f, movementY) * speed;
 

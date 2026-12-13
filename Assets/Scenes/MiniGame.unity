@@ -1414,6 +1414,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 10
   acceleration: 60
+  jumpHeight: 1.5
   countText: {fileID: 1612331134}
   winTextObject: {fileID: 633014932}
   restartButton: {fileID: 1197464498}
@@ -2691,7 +2692,7 @@ Transform:
   m_GameObject: {fileID: 1208656362}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 6}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2733,6 +2734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   player: {fileID: 566312593}
+  moveThreshold: 0.1
 --- !u!1 &1215267364
 GameObject:
   m_ObjectHideFlags: 0
